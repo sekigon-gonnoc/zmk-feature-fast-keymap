@@ -11,6 +11,7 @@
 #include <zephyr/sys/util.h>
 #include <zmk/studio/custom.h>
 #include <cormoran/fast-keymap/fast_keymap.pb.h>
+#include <cormoran/zmk/custom_settings_studio.h>
 
 #include <drivers/behavior.h>
 #include <zmk/behavior.h>
@@ -37,7 +38,7 @@ static struct zmk_rpc_custom_subsystem_meta fast_keymap_subsystem_meta = {
 ZMK_RPC_CUSTOM_SUBSYSTEM(cormoran__fast_keymap, &fast_keymap_subsystem_meta,
                          fast_keymap_rpc_handle_request);
 
-ZMK_RPC_CUSTOM_SUBSYSTEM_RESPONSE_BUFFER(cormoran__fast_keymap, cormoran_fast_keymap_Response);
+ZMK_CUSTOM_STUDIO_RESPONSE_BUFFER(cormoran_fast_keymap_Response);
 
 static void set_error(cormoran_fast_keymap_Response *resp, cormoran_fast_keymap_ErrorCode code) {
     resp->which_response_type = cormoran_fast_keymap_Response_error_tag;
@@ -937,7 +938,8 @@ static int handle_get_physical_layout(uint32_t layout_index, cormoran_fast_keyma
 static bool fast_keymap_rpc_handle_request(const zmk_custom_CallRequest *raw_request,
                                            pb_callback_t *encode_response) {
     cormoran_fast_keymap_Response *resp =
-        ZMK_RPC_CUSTOM_SUBSYSTEM_RESPONSE_BUFFER_ALLOCATE(cormoran__fast_keymap, encode_response);
+        ZMK_CUSTOM_STUDIO_RESPONSE_BUFFER_ALLOCATE(cormoran_fast_keymap_Response,
+                                                   encode_response);
 
     cormoran_fast_keymap_Request req = cormoran_fast_keymap_Request_init_zero;
 

@@ -1,10 +1,12 @@
 # List of this module's dependencies.
 #
-# zmk-feature-fast-keymap is read-only and has no runtime module dependencies
-# of its own -- it needs only ZMK core (keymap + behaviors + Studio RPC), which
-# the consumer already imports. In particular it does NOT depend on
-# zmk-feature-custom-settings (nothing is persisted). See README for the one
-# requirement: the ZMK branch must expose
+# zmk-feature-fast-keymap is read-only and uses only the helper-only Studio
+# response buffer from zmk-feature-custom-settings; it does not enable or use
+# that module's persistence registry. See README for the other requirement:
+# the ZMK branch must expose
 # zmk_stock_keymap_get_layer_binding_at_idx().
 manifest:
-  projects: []
+  projects:
+    - name: zmk-feature-custom-settings
+      url: https://github.com/cormoran/zmk-feature-custom-settings
+      revision: main
