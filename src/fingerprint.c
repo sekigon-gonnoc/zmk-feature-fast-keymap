@@ -246,7 +246,7 @@ static uint32_t crc_behavior_def_preimage(uint32_t seed, const struct device *de
  * state below doesn't exist and fk_fp_behavior_def() always recomputes --
  * same fp value either way. */
 #if IS_ENABLED(CONFIG_ZMK_FAST_KEYMAP_FP_CACHE)
-#define FK_DEF_FP_CACHE_CAP 96
+#define FK_DEF_FP_CACHE_CAP CONFIG_ZMK_FAST_KEYMAP_BEHAVIOR_FP_CACHE_SIZE
 
 struct fk_def_fp_cache_entry {
     const struct device *dev;
@@ -719,7 +719,7 @@ static uint32_t crc_physical_layout_preimage(uint32_t seed, const struct zmk_phy
  * state below doesn't exist and fk_fp_physical_layout_one() always
  * recomputes -- same fp value either way. */
 #if IS_ENABLED(CONFIG_ZMK_FAST_KEYMAP_FP_CACHE)
-#define FK_LAYOUT_FP_CACHE_CAP 16
+#define FK_LAYOUT_FP_CACHE_CAP CONFIG_ZMK_FAST_KEYMAP_LAYOUT_FP_CACHE_SIZE
 
 struct fk_layout_fp_cache_entry {
     const struct zmk_physical_layout *layout;

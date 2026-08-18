@@ -50,6 +50,25 @@ config ZMK_FAST_KEYMAP_FP_CACHE
       to always recompute and reclaim that RAM; the fingerprint values are
       identical either way.
 
+config ZMK_FAST_KEYMAP_BEHAVIOR_FP_CACHE_SIZE
+    int "Behavior definition fingerprint cache entries"
+    default 32
+    range 1 96
+    depends on ZMK_FAST_KEYMAP_FP_CACHE
+    help
+      Maximum number of behavior definition fingerprints retained in RAM.
+      Entries beyond this limit are recomputed when requested; fingerprint
+      values and RPC behavior are unchanged.
+
+config ZMK_FAST_KEYMAP_LAYOUT_FP_CACHE_SIZE
+    int "Physical layout fingerprint cache entries"
+    default 4
+    range 1 16
+    depends on ZMK_FAST_KEYMAP_FP_CACHE
+    help
+      Maximum number of physical layout fingerprints retained in RAM.
+      Entries beyond this limit are recomputed when requested.
+
 endif # ZMK_FAST_KEYMAP_STUDIO_RPC
 
 endif

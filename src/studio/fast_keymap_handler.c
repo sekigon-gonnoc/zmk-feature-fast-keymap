@@ -423,7 +423,15 @@ static int handle_list_behaviors(const cormoran_fast_keymap_ListBehaviorsRequest
  * from the small RX buffer), so it's safe/cheap to copy the whole struct by
  * value into static storage for the callback below to read after
  * handle_get_behaviors() returns (SS3). */
-static cormoran_fast_keymap_GetBehaviorsRequest fk_get_behaviors_req;
+/* Studio dispatch remains serial until the response encode completes, so
+ * these two batch request contexts have disjoint lifetimes. */
+static union {
+    cormoran_fast_keymap_GetBehaviorsRequest behaviors;
+    cormoran_fast_keymap_GetLayersRequest layers;
+} fk_batch_request;
+
+#define fk_get_behaviors_req fk_batch_request.behaviors
+#define fk_get_layers_req fk_batch_request.layers
 
 static bool encode_behavior_entries(pb_ostream_t *stream, const pb_field_t *field,
                                     void *const *arg) {
@@ -624,8 +632,6 @@ static int handle_get_edited_layer(uint32_t layer_id, cormoran_fast_keymap_Respo
 /* Copied out of the request into static storage before returning, same
  * reason as fk_get_behaviors_req: encode_layers() runs after
  * handle_get_layers() returns (SS3's size-pass/encode-pass). */
-static cormoran_fast_keymap_GetLayersRequest fk_get_layers_req;
-
 /* One persistent fk_layer_encode_arg per requested layer, so each Layer
  * submessage's bindings callback reads the right layer_id across both encode
  * passes (nanopb keeps the arg pointer, like fk_snapshot_layers). */
